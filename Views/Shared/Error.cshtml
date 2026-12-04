@@ -1,0 +1,15 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="container py-5">
+    <div class="alert alert-danger shadow-sm">
+        <h4 class="alert-heading"><i class="bi bi-exclamation-triangle-fill"></i> Ocurrió un error</h4>
+        <p>No se pudo procesar su solicitud. Verifique la conexión con SQL Server o los datos ingresados.</p>
+        @if (Model.ShowRequestId)
+        {
+            <p class="mb-0"><strong>Request ID:</strong> <code>@Model.RequestId</code></p>
+        }
+    </div>
+</div>

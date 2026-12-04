@@ -1,0 +1,186 @@
+@{
+    ViewData["Title"] = "AUTOFIX EVOL - Taller Mecánico Especializado";
+}
+
+<!-- 1. SECCIÓN INICIO (HERO) -->
+<section class="hero-section text-white py-5 text-center text-lg-start">
+    <div class="container py-4">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-7">
+                <span class="badge bg-warning text-dark px-3 py-2 rounded-pill fw-bold mb-3">
+                    <i class="bi bi-patch-check"></i> Calidad Garantizada
+                </span>
+                <h1 class="display-4 fw-bold">Mantenimiento Automotriz Profesional</h1>
+                <p class="lead text-light mt-3">
+                    En <strong>AUTOFIX EVOL</strong> cuidamos de tu vehículo con tecnología de escaneo de punta, repuestos originales y mecánicos especializados.
+                </p>
+                <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start mt-4">
+                    <a asp-controller="Mantenimiento" asp-action="Index" class="btn btn-warning btn-lg fw-bold px-4">
+                        <i class="bi bi-calendar-check"></i> Agendar Mantenimiento
+                    </a>
+                    <a href="#servicios" class="btn btn-outline-light btn-lg px-4">
+                        Ver Servicios
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <img src="~/img/horario-atencion.svg" alt="Horario de Atención AUTOFIX EVOL" class="img-horario-hero img-fluid">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. SECCIÓN NUESTRA CALIDAD Y EXPERIENCIA -->
+<section id="nosotros" class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="text-warning fw-bold text-uppercase small">¿Por qué elegirnos?</span>
+            <h2 class="fw-bold">Nuestra Calidad y Experiencia</h2>
+            <p class="text-muted">Garantizamos seguridad y transparencia en cada mantenimiento realizado.</p>
+        </div>
+
+        <div class="row g-4 text-center">
+            <div class="col-md-4">
+                <div class="p-4 border rounded-3 h-100 bg-light">
+                    <i class="bi bi-cpu text-warning display-5 mb-3"></i>
+                    <h4 class="h5 fw-bold">Diagnóstico Computarizado</h4>
+                    <p class="text-muted small">Equipos de escaneo OBD-II multimarca para identificar fallas electrónicas exactas sin adivinanzas.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 border rounded-3 h-100 bg-light">
+                    <i class="bi bi-shield-check text-success display-5 mb-3"></i>
+                    <h4 class="h5 fw-bold">Repuestos Originales</h4>
+                    <p class="text-muted small">Trabajamos exclusivamente con piezas y fluidos certificados que protegen la vida de tu motor.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="p-4 border rounded-3 h-100 bg-light">
+                    <i class="bi bi-clock-history text-primary display-5 mb-3"></i>
+                    <h4 class="h5 fw-bold">Entrega Puntual</h4>
+                    <p class="text-muted small">Cumplimos estrictamente los tiempos acordados. Consulta el estado de tu vehículo en línea.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cifras de confianza -->
+        <div class="row g-3 mt-4 text-center">
+            <div class="col-6 col-md-3">
+                <div class="p-3 bg-dark text-white rounded-3">
+                    <h3 class="fw-bold text-warning mb-0">+10</h3>
+                    <small class="text-secondary">Años de trayectoria</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="p-3 bg-dark text-white rounded-3">
+                    <h3 class="fw-bold text-warning mb-0">+3,000</h3>
+                    <small class="text-secondary">Autos atendidos</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="p-3 bg-dark text-white rounded-3">
+                    <h3 class="fw-bold text-warning mb-0">100%</h3>
+                    <small class="text-secondary">Mano de obra calificada</small>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="p-3 bg-dark text-white rounded-3">
+                    <h3 class="fw-bold text-warning mb-0">4.9 / 5</h3>
+                    <small class="text-secondary">Calificación clientes</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. SECCIÓN CATÁLOGO DE SERVICIOS -->
+<section id="servicios" class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="text-warning fw-bold text-uppercase small">Nuestros Trabajos</span>
+            <h2 class="fw-bold">Catálogo de Servicios</h2>
+            <p class="text-muted">Servicios preventivos y correctivos especializados para todas las marcas.</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Servicio 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <i class="bi bi-droplet-half text-warning fs-1 mb-2"></i>
+                        <h5 class="fw-bold">Cambio de Aceite y Filtros</h5>
+                        <p class="text-muted small">Aceite sintético o mineral, cambio de filtros de aire, aceite y revisión general de fluidos.</p>
+                        <span class="badge bg-dark text-warning border border-warning"><i class="bi bi-shield-check"></i> Servicio Garantizado</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicio 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <i class="bi bi-disc text-danger fs-1 mb-2"></i>
+                        <h5 class="fw-bold">Mantenimiento de Frenos</h5>
+                        <p class="text-muted small">Cambio de pastillas, rectificación de discos o tambores y purga del líquido de frenos.</p>
+                        <span class="badge bg-dark text-warning border border-warning"><i class="bi bi-shield-check"></i> Servicio Garantizado</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicio 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <i class="bi bi-laptop text-info fs-1 mb-2"></i>
+                        <h5 class="fw-bold">Escaneo Computarizado</h5>
+                        <p class="text-muted small">Lectura de códigos de falla OBD-II, reseteo de testigos de motor y revisión de sensores.</p>
+                        <span class="badge bg-dark text-warning border border-warning"><i class="bi bi-shield-check"></i> Servicio Garantizado</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicio 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <i class="bi bi-compass text-success fs-1 mb-2"></i>
+                        <h5 class="fw-bold">Alineación y Balanceo</h5>
+                        <p class="text-muted small">Alineación computarizada 3D de las cuatro ruedas y balanceo para evitar desgaste de llantas.</p>
+                        <span class="badge bg-dark text-warning border border-warning"><i class="bi bi-shield-check"></i> Servicio Garantizado</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicio 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <i class="bi bi-snow text-primary fs-1 mb-2"></i>
+                        <h5 class="fw-bold">Aire Acondicionado</h5>
+                        <p class="text-muted small">Carga de gas refrigerante, detección de fugas en el sistema y limpieza de ductos y filtro de polen.</p>
+                        <span class="badge bg-dark text-warning border border-warning"><i class="bi bi-shield-check"></i> Servicio Garantizado</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Servicio 6 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4 text-center">
+                        <i class="bi bi-wrench-adjustable text-secondary fs-1 mb-2"></i>
+                        <h5 class="fw-bold">Inspección de 30 Puntos</h5>
+                        <p class="text-muted small">Chequeo integral del auto: suspensión, batería, luces, correas, dirección y niveles.</p>
+                        <span class="badge bg-dark text-warning border border-warning"><i class="bi bi-shield-check"></i> Servicio Garantizado</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Llamado a agendar -->
+        <div class="text-center mt-5">
+            <a asp-controller="Mantenimiento" asp-action="Index" class="btn btn-warning btn-lg fw-bold px-4">
+                <i class="bi bi-calendar-plus"></i> ¿Listo para agendar tu cita? Haz clic aquí
+            </a>
+        </div>
+    </div>
+</section>

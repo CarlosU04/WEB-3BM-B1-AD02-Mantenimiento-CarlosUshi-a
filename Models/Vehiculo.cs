@@ -1,0 +1,31 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace AutofixMantenimiento.Models
+{
+    public class Vehiculo
+    {
+        public int Id { get; set; }
+
+        [Required(ErrorMessage = "La placa es obligatoria.")]
+        [StringLength(10, ErrorMessage = "La placa no puede superar los 10 caracteres.")]
+        public string Placa { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "La marca es obligatoria.")]
+        [StringLength(100, ErrorMessage = "La marca no puede superar los 100 caracteres.")]
+        public string Marca { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "El modelo es obligatorio.")]
+        [StringLength(100, ErrorMessage = "El modelo no puede superar los 100 caracteres.")]
+        public string Modelo { get; set; } = string.Empty;
+
+        [Required(ErrorMessage = "El año es obligatorio.")]
+        [Range(1900, 2100, ErrorMessage = "Ingrese un año válido entre 1900 y 2100.")]
+        public int Anio { get; set; }
+
+        [Required(ErrorMessage = "El kilometraje es obligatorio.")]
+        [Range(0, int.MaxValue, ErrorMessage = "El kilometraje no puede ser negativo.")]
+        public int Kilometraje { get; set; }
+
+        public string DescripcionCombo => $"{Placa} - {Marca} {Modelo} ({Anio})";
+    }
+}

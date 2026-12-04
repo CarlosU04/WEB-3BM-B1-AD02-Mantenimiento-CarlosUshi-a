@@ -1,0 +1,173 @@
+@model AutofixMantenimiento.Models.Vehiculo
+@{
+    ViewData["Title"] = "Gestión de Vehículos";
+    var lista = ViewBag.Lista as List<AutofixMantenimiento.Models.Vehiculo> ?? new();
+}
+
+<div class="container py-4">
+    @if (TempData["Mensaje"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>@TempData["Mensaje"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>@TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+    }
+
+    <div class="row g-4">
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-car-front text-warning me-2"></i>
+                        @(Model.Id == 0 ? "Registrar Vehículo" : $"Editar Vehículo #{Model.Id}")
+                    </h5>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Guardar" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="Id" />
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Placa" class="form-label small fw-semibold">Placa:</label>
+                            <input asp-for="Placa" class="form-control form-control-sm text-uppercase" placeholder="PBX-1234" maxlength="10" required />
+                            <span asp-validation-for="Placa" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Marca" class="form-label small fw-semibold">Marca:</label>
+                            <input asp-for="Marca" class="form-control form-control-sm" placeholder="Chevrolet, Toyota..." required />
+                            <span asp-validation-for="Marca" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Modelo" class="form-label small fw-semibold">Modelo:</label>
+                            <input asp-for="Modelo" class="form-control form-control-sm" placeholder="Sail, Corolla..." required />
+                            <span asp-validation-for="Modelo" class="text-danger small"></span>
+                        </div>
+
+                        <div class="row g-2 mb-3">
+                            <div class="col-6">
+                                <label asp-for="Anio" class="form-label small fw-semibold">Año:</label>
+                                <input asp-for="Anio" type="number" min="1900" max="2100" class="form-control form-control-sm" required />
+                                <span asp-validation-for="Anio" class="text-danger small"></span>
+                            </div>
+                            <div class="col-6">
+                                <label asp-for="Kilometraje" class="form-label small fw-semibold">Kilometraje:</label>
+                                <input asp-for="Kilometraje" type="number" min="0" class="form-control form-control-sm" required />
+                                <span asp-validation-for="Kilometraje" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-warning fw-bold btn-sm py-2">
+                                <i class="bi bi-save"></i> @(Model.Id == 0 ? "Guardar Vehículo" : "Actualizar Vehículo")
+                            </button>
+                            @if (Model.Id != 0)
+                            {
+                                <a asp-action="Index" class="btn btn-outline-secondary btn-sm">Cancelar Edición</a>
+                            }
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white py-3 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold">
+                        <i class="bi bi-list-ul text-warning me-2"></i>Vehículos Registrados
+                    </h5>
+                    <span class="badge bg-warning text-dark">@lista.Count vehículos</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="table-light">
+                                <tr class="small text-uppercase">
+                                    <th>Placa</th>
+                                    <th>Marca</th>
+                                    <th>Modelo</th>
+                                    <th>Año</th>
+                                    <th>Kilometraje</th>
+                                    <th class="text-end">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (lista.Count == 0)
+                                {
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted py-4">
+                                            No hay vehículos registrados.
+                                        </td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    foreach (var v in lista)
+                                    {
+                                        <tr>
+                                            <td class="fw-bold">@v.Placa</td>
+                                            <td>@v.Marca</td>
+                                            <td>@v.Modelo</td>
+                                            <td>@v.Anio</td>
+                                            <td>@v.Kilometraje.ToString("N0") km</td>
+                                            <td class="text-end text-nowrap">
+                                                <a asp-action="Index" asp-route-idEditar="@v.Id"
+                                                   class="btn btn-outline-primary btn-sm" title="Editar">
+                                                    <i class="bi bi-pencil-square"></i>
+                                                </a>
+                                                <form asp-action="Eliminar" method="post" class="d-inline form-eliminar">
+                                                    @Html.AntiForgeryToken()
+                                                    <input type="hidden" name="id" value="@v.Id" />
+                                                    <button type="button" class="btn btn-outline-danger btn-sm btn-eliminar"
+                                                            data-placa="@v.Placa" title="Eliminar">
+                                                        <i class="bi bi-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.btn-eliminar').forEach(btn => {
+            btn.addEventListener('click', function () {
+                const form = this.closest('form');
+                const placa = this.getAttribute('data-placa');
+                Swal.fire({
+                    title: '¿Eliminar vehículo?',
+                    text: `Se eliminará el vehículo con placa ${placa}.`,
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Sí, eliminar',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        form.submit();
+                    }
+                });
+            });
+        });
+    </script>
+}
